@@ -10,4 +10,10 @@ decisions live in TakeChat-Contracts (`docs/handover/v1.5/`, `docs/adr/`).
   is not in that document first is rejected. Legal wording needs owner approval.
 - Impersonal writing: pull requests, commits and pages never name the owner personally.
 - Run `python3 scripts/check` before every pull request and record the result in it.
+- Neutral product references (owner, 2026-12-07; Contracts `docs/WORKING_WITH_CLAUDE.md`, "Neutral
+  product references"): PR titles and descriptions, commit messages, code comments, docs and
+  interface texts never name other companies' products as a comparison or model; write "as in the
+  leading chat apps" or "a leading private messenger". Brand names in conversation are fine as
+  examples. Necessary names (the interoperability feature, platform SDKs and protocols, licence
+  notices) stay. Reviewers reject changes that break this.
 - One topic per commit, Conventional Commit subject, body says why and how it was verified.
