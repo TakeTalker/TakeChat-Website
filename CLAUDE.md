@@ -10,4 +10,7 @@ decisions live in TakeChat-Contracts (`docs/handover/v1.5/`, `docs/adr/`).
   is not in that document first is rejected. Legal wording needs owner approval.
 - Impersonal writing: pull requests, commits and pages never name the owner personally.
 - Run `python3 scripts/check` before every pull request and record the result in it.
+- User manual (owner, 2026-12-07): the help pages are written in TakeChat-Contracts
+  `docs/help/` and published here in one step (T286); a help page is changed there first, as the
+  privacy text is.
 - One topic per commit, Conventional Commit subject, body says why and how it was verified.
