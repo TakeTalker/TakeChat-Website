@@ -16,4 +16,7 @@ decisions live in TakeChat-Contracts (`docs/handover/v1.5/`, `docs/adr/`).
   leading chat apps" or "a leading private messenger". Brand names in conversation are fine as
   examples. Necessary names (the interoperability feature, platform SDKs and protocols, licence
   notices) stay. Reviewers reject changes that break this.
+- User manual (owner, 2026-12-07): the help pages are written in TakeChat-Contracts
+  `docs/help/` and published here in one step (T299); a help page is changed there first, as the
+  privacy text is.
 - One topic per commit, Conventional Commit subject, body says why and how it was verified.
