@@ -1,0 +1,268 @@
+<!doctype html>
+<!--
+  TakeChat security page: the vulnerability disclosure policy, linked from the Policy field of
+  /.well-known/security.txt (RFC 9116). Source text: TakeChat-Contracts
+  docs/security/DISCLOSURE_POLICY.md section 3; internal references (DPn, IRn) are left out here.
+  Legal wording: changed only after owner approval (CLAUDE.md). The English version applies;
+  German and French are translations (DISCLOSURE_POLICY.md DP6).
+  Every change updates English, German and French together (README.md, "Languages").
+  German uses "du" and never the sharp s; French uses "vous" (owner, 2026-11-21).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TakeChat security</title>
+  <meta name="description" content="How to report a security vulnerability in TakeChat. English, Deutsch, Français.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Language">
+    <a href="#en">English</a>
+    <a href="#de">Deutsch</a>
+    <a href="#fr">Français</a>
+  </nav>
+
+  <section lang="en">
+    <h1>Security: reporting a vulnerability</h1>
+    <p class="updated">Last updated: 9 December 2026</p>
+    <p>We want TakeChat to be safe for families. If you think you have found a security vulnerability in
+      TakeChat, please tell us. This page says what you may test, how to report it, what we promise in return,
+      and when you may publish.</p>
+
+    <h2>How to report</h2>
+    <p>Email <a href="mailto:security@taketalker.com">security@taketalker.com</a> in English, German or French.
+      Tell us what is affected (the app and its version, or the address), the steps to reproduce the issue, the
+      impact you see, and whether you would like to be credited. Send only what is needed to show the issue:
+      never other people's personal data, messages or photos. We do not pay rewards for reports at present.
+      The machine-readable contact is at <a href="../.well-known/security.txt">/.well-known/security.txt</a>.</p>
+
+    <h2>In scope</h2>
+    <p>The TakeChat apps for iPhone and Android in their current store and test versions; the TakeChat servers
+      under takechat.app that a current TakeChat app connects to; the TakeChat staff sign-in pages under
+      takechat.app; and these pages at legal.takechat.app. Anything else is out of scope; if you are not sure,
+      ask us first.</p>
+
+    <h2>Rules for testing</h2>
+    <ul>
+      <li>Use only accounts you own. Never test with, contact or affect an account of a real child or of anyone
+        else. To test the features for children, set up a family in which every account is yours, on your own
+        phones, and never involve a real child.</li>
+      <li>Never access, change, keep or share other people's data. If you come across it, stop, keep no copy,
+        and tell us in your report what you saw.</li>
+      <li>Do not try to read other people's messages, photos or calls.</li>
+      <li>If you find material that may show the sexual abuse of a child, do not download or share it: stop,
+        and report it to us and to the police or your national hotline.</li>
+      <li>No denial of service, load tests or spam. Keep automated tools at a low rate that does not affect
+        other people.</li>
+      <li>No phishing or other social engineering of our staff, families or partners, and no physical
+        attacks.</li>
+      <li>Do not test the services of other companies we use (app stores, hosting, SMS and email providers) or
+        servers not run by TakeChat.</li>
+    </ul>
+    <p><strong>Usually not accepted:</strong> missing security headers or cookie flags without a shown impact;
+      version numbers; email SPF, DKIM or DMARC settings; clickjacking on pages without a sensitive action;
+      self-XSS; attacks that need a rooted or jailbroken phone or an unlocked phone in your hands; scanner
+      output without a proof of impact.</p>
+
+    <h2>Safe harbour</h2>
+    <p>If you act in good faith and follow this policy, we consider your research authorised. We will not take
+      legal action against you or report you to the authorities for it, including for working around technical
+      protections in the course of that research. If someone else takes legal action against you for research
+      that followed this policy, we will make it known that you acted under it. We can authorise testing only of
+      TakeChat's own systems in scope, not of other organisations'.</p>
+    <p>Good faith means: you avoid harm to people and their data, stop as soon as you have shown the issue,
+      give us the time below to fix it, and do not ask for payment in exchange for keeping quiet. If you are
+      unsure whether something is allowed, ask before you go on.</p>
+
+    <h2>What we promise</h2>
+    <p>We acknowledge your report within 3 working days and tell you within 10 working days whether we can
+      reproduce it and how serious we think it is. We keep you updated at least every 30 days until it is
+      fixed, tell you when the fix is out, and credit you if you wish.</p>
+
+    <h2>Publishing</h2>
+    <p>Please give us 90 days from your report before you publish details. If we fix the issue sooner, we agree
+      a date with you once the updated apps have reached users. If we need more time, we explain why and ask
+      you; for a flaw that could put children at risk we may ask for a short extension until most phones have
+      the update. If a flaw is being actively exploited, we may publish a notice sooner to protect people, and
+      we tell you first. Never publish other people's data.</p>
+
+    <h2>Credit</h2>
+    <p>With your permission, we name you, or the name you choose, in the security notice and in a thank-you
+      list on this page.</p>
+
+    <p class="muted">The English version of this policy applies; the German and French versions are
+      translations.</p>
+    <p><a href="../privacy/#en">Privacy policy</a> · <a href="../support/#en">Support</a></p>
+  </section>
+
+  <section lang="de">
+    <h1>Sicherheit: eine Schwachstelle melden</h1>
+    <p class="updated">Zuletzt aktualisiert: 9. Dezember 2026</p>
+    <p>Wir wollen, dass TakeChat für Familien sicher ist. Wenn du glaubst, eine Sicherheitslücke in TakeChat
+      gefunden zu haben, sag es uns bitte. Diese Seite erklärt, was du testen darfst, wie du eine Lücke
+      meldest, was wir dir im Gegenzug versprechen und wann du veröffentlichen darfst.</p>
+
+    <h2>So meldest du eine Lücke</h2>
+    <p>Schreib an <a href="mailto:security@taketalker.com">security@taketalker.com</a>, auf Englisch, Deutsch
+      oder Französisch. Sag uns, was betroffen ist (die App und ihre Version oder die Adresse), wie man das
+      Problem nachstellt, welche Auswirkung du siehst und ob du genannt werden möchtest. Schick nur, was nötig
+      ist, um das Problem zu zeigen: niemals persönliche Daten, Nachrichten oder Fotos anderer Menschen. Für
+      Meldungen zahlen wir derzeit keine Belohnung. Den maschinenlesbaren Kontakt findest du unter
+      <a href="../.well-known/security.txt">/.well-known/security.txt</a>.</p>
+
+    <h2>Was dazugehört</h2>
+    <p>Die TakeChat-Apps für iPhone und Android in ihrer aktuellen Store- und Testversion; die TakeChat-Server
+      unter takechat.app, mit denen sich eine aktuelle TakeChat-App verbindet; die Anmeldeseiten für
+      TakeChat-Mitarbeitende unter takechat.app; und diese Seiten unter legal.takechat.app. Alles andere gehört
+      nicht dazu; wenn du unsicher bist, frag uns vorher.</p>
+
+    <h2>Regeln für Tests</h2>
+    <ul>
+      <li>Nutze nur Konten, die dir gehören. Teste niemals mit dem Konto eines echten Kindes oder einer anderen
+        Person, kontaktiere es nicht und beeinträchtige es nicht. Um die Funktionen für Kinder zu testen,
+        richte eine Familie ein, in der jedes Konto dir gehört, auf deinen eigenen Handys, und beziehe niemals
+        ein echtes Kind ein.</li>
+      <li>Greif niemals auf Daten anderer Menschen zu, ändere, behalte oder teile sie nicht. Wenn du auf solche
+        Daten stösst, hör auf, behalte keine Kopie und schreib in deiner Meldung, was du gesehen hast.</li>
+      <li>Versuch nicht, Nachrichten, Fotos oder Anrufe anderer Menschen zu lesen.</li>
+      <li>Wenn du Material findest, das den sexuellen Missbrauch eines Kindes zeigen könnte, lade es nicht
+        herunter und teile es nicht: Hör auf und melde es uns und der Polizei oder der Meldestelle deines
+        Landes.</li>
+      <li>Keine Überlastungsangriffe, keine Lasttests, kein Spam. Lass automatische Werkzeuge so langsam laufen,
+        dass andere Menschen nichts davon merken.</li>
+      <li>Kein Phishing und keine andere Täuschung unserer Mitarbeitenden, Familien oder Partner, und keine
+        physischen Angriffe.</li>
+      <li>Teste nicht die Dienste anderer Unternehmen, die wir nutzen (App-Stores, Hosting, SMS- und
+        E-Mail-Anbieter), und keine Server, die nicht von TakeChat betrieben werden.</li>
+    </ul>
+    <p><strong>Meist nicht angenommen:</strong> fehlende Sicherheits-Header oder Cookie-Attribute ohne gezeigte
+      Auswirkung; Versionsnummern; SPF-, DKIM- oder DMARC-Einstellungen für E-Mail; Clickjacking auf Seiten ohne
+      sensible Aktion; Self-XSS; Angriffe, die ein gerootetes oder gejailbreaktes Handy oder ein entsperrtes
+      Handy in deiner Hand brauchen; Ausgaben von Scannern ohne Nachweis einer Auswirkung.</p>
+
+    <h2>Rechtlicher Schutz (Safe Harbour)</h2>
+    <p>Wenn du in gutem Glauben handelst und diese Richtlinie befolgst, betrachten wir deine Forschung als
+      erlaubt. Wir gehen dafür nicht rechtlich gegen dich vor und zeigen dich nicht bei Behörden an, auch nicht
+      dafür, dass du im Rahmen dieser Forschung technische Schutzmassnahmen umgehst. Wenn jemand anderes
+      wegen Forschung, die dieser Richtlinie gefolgt ist, rechtlich gegen dich vorgeht, machen wir bekannt, dass
+      du nach dieser Richtlinie gehandelt hast. Wir können nur Tests an den Systemen von TakeChat erlauben, die
+      dazugehören, nicht an denen anderer Organisationen.</p>
+    <p>Guter Glaube bedeutet: Du vermeidest Schaden für Menschen und ihre Daten, hörst auf, sobald du das
+      Problem gezeigt hast, gibst uns die unten genannte Zeit für eine Lösung und verlangst kein Geld dafür,
+      dass du schweigst. Wenn du unsicher bist, ob etwas erlaubt ist, frag, bevor du weitermachst.</p>
+
+    <h2>Was wir versprechen</h2>
+    <p>Wir bestätigen deine Meldung innerhalb von 3 Arbeitstagen und sagen dir innerhalb von 10 Arbeitstagen,
+      ob wir sie nachstellen können und wie ernst wir sie einschätzen. Bis zur Lösung melden wir uns
+      mindestens alle 30 Tage bei dir, sagen dir, wenn die Lösung verfügbar ist, und nennen dich, wenn du das
+      möchtest.</p>
+
+    <h2>Veröffentlichen</h2>
+    <p>Bitte gib uns 90 Tage ab deiner Meldung, bevor du Einzelheiten veröffentlichst. Wenn wir das Problem
+      früher lösen, vereinbaren wir mit dir ein Datum, sobald die aktualisierten Apps bei den Nutzerinnen und
+      Nutzern angekommen sind. Wenn wir mehr Zeit brauchen, erklären wir dir den Grund und fragen dich; bei
+      einer Lücke, die Kinder gefährden könnte, bitten wir dich vielleicht um eine kurze Verlängerung, bis die
+      meisten Handys das Update haben. Wenn eine Lücke aktiv ausgenutzt wird, veröffentlichen wir vielleicht
+      früher einen Hinweis, um Menschen zu schützen, und sagen es dir vorher. Veröffentliche niemals Daten
+      anderer Menschen.</p>
+
+    <h2>Nennung</h2>
+    <p>Mit deinem Einverständnis nennen wir dich, oder den Namen, den du wählst, im Sicherheitshinweis und in
+      einer Dankesliste auf dieser Seite.</p>
+
+    <p class="muted">Es gilt die englische Fassung dieser Richtlinie; die deutsche und die französische Fassung
+      sind Übersetzungen.</p>
+    <p><a href="../privacy/#de">Datenschutzerklärung</a> · <a href="../support/#de">Support</a></p>
+  </section>
+
+  <section lang="fr">
+    <h1>Sécurité : signaler une vulnérabilité</h1>
+    <p class="updated">Dernière mise à jour : 9 décembre 2026</p>
+    <p>Nous voulons que TakeChat soit sûr pour les familles. Si vous pensez avoir trouvé une vulnérabilité de
+      sécurité dans TakeChat, merci de nous le dire. Cette page indique ce que vous pouvez tester, comment nous
+      la signaler, ce que nous vous promettons en retour et quand vous pouvez la publier.</p>
+
+    <h2>Comment signaler</h2>
+    <p>Écrivez à <a href="mailto:security@taketalker.com">security@taketalker.com</a> en anglais, en allemand ou
+      en français. Indiquez ce qui est concerné (l’application et sa version, ou l’adresse), les étapes pour
+      reproduire le problème, l’impact que vous constatez et si vous souhaitez être cité. N’envoyez que ce qui
+      est nécessaire pour montrer le problème : jamais les données personnelles, les messages ou les photos
+      d’autres personnes. Nous ne versons actuellement pas de récompense pour les signalements. Le contact
+      lisible par machine se trouve à l’adresse
+      <a href="../.well-known/security.txt">/.well-known/security.txt</a>.</p>
+
+    <h2>Périmètre</h2>
+    <p>Les applications TakeChat pour iPhone et Android dans leur version actuelle publiée et de test ; les
+      serveurs TakeChat sous takechat.app auxquels se connecte une application TakeChat actuelle ; les pages de
+      connexion du personnel de TakeChat sous takechat.app ; et ces pages sur legal.takechat.app. Tout le reste
+      est hors périmètre ; en cas de doute, demandez-nous d’abord.</p>
+
+    <h2>Règles pour les tests</h2>
+    <ul>
+      <li>N’utilisez que des comptes qui vous appartiennent. Ne testez jamais avec le compte d’un véritable
+        enfant ou de toute autre personne, ne le contactez pas et ne l’affectez pas. Pour tester les fonctions
+        destinées aux enfants, créez une famille dont chaque compte est le vôtre, sur vos propres téléphones, et
+        n’impliquez jamais un véritable enfant.</li>
+      <li>N’accédez jamais aux données d’autres personnes et ne les modifiez, conservez ou partagez pas. Si vous
+        tombez sur de telles données, arrêtez-vous, n’en gardez aucune copie et indiquez dans votre signalement
+        ce que vous avez vu.</li>
+      <li>N’essayez pas de lire les messages, les photos ou les appels d’autres personnes.</li>
+      <li>Si vous trouvez un contenu qui pourrait montrer des abus sexuels sur un enfant, ne le téléchargez pas
+        et ne le partagez pas : arrêtez-vous et signalez-le-nous ainsi qu’à la police ou à la ligne de
+        signalement de votre pays.</li>
+      <li>Pas de déni de service, pas de tests de charge, pas de spam. Limitez les outils automatiques à un
+        rythme lent qui ne gêne personne.</li>
+      <li>Pas d’hameçonnage ni d’autre manipulation de notre personnel, des familles ou de nos partenaires, et
+        pas d’attaques physiques.</li>
+      <li>Ne testez pas les services d’autres entreprises que nous utilisons (boutiques d’applications,
+        hébergement, fournisseurs de SMS et d’e-mail) ni les serveurs qui ne sont pas exploités par
+        TakeChat.</li>
+    </ul>
+    <p><strong>En général non acceptés :</strong> en-têtes de sécurité ou attributs de cookies manquants sans
+      impact démontré ; numéros de version ; réglages SPF, DKIM ou DMARC des e-mails ; clickjacking sur des
+      pages sans action sensible ; self-XSS ; attaques qui nécessitent un téléphone rooté ou jailbreaké, ou un
+      téléphone déverrouillé entre vos mains ; résultats de scanners sans preuve d’impact.</p>
+
+    <h2>Protection juridique (safe harbour)</h2>
+    <p>Si vous agissez de bonne foi et respectez cette politique, nous considérons vos recherches comme
+      autorisées. Nous n’engagerons pas de poursuites contre vous et ne vous signalerons pas aux autorités pour
+      cela, y compris pour avoir contourné des protections techniques dans le cadre de ces recherches. Si un
+      tiers engage des poursuites contre vous pour des recherches conformes à cette politique, nous ferons
+      savoir que vous avez agi dans son cadre. Nous ne pouvons autoriser des tests que sur les systèmes de
+      TakeChat compris dans le périmètre, pas sur ceux d’autres organisations.</p>
+    <p>Agir de bonne foi signifie : vous évitez de nuire aux personnes et à leurs données, vous vous arrêtez dès
+      que vous avez démontré le problème, vous nous laissez le délai indiqué ci-dessous pour le corriger, et
+      vous ne demandez pas de paiement en échange de votre silence. En cas de doute sur ce qui est permis,
+      demandez-nous avant de continuer.</p>
+
+    <h2>Nos engagements</h2>
+    <p>Nous accusons réception de votre signalement sous 3 jours ouvrés et vous indiquons sous 10 jours ouvrés
+      si nous pouvons le reproduire et quelle gravité nous lui attribuons. Nous vous tenons informé au moins
+      tous les 30 jours jusqu’à la correction, vous prévenons lorsqu’elle est disponible et vous citons si vous
+      le souhaitez.</p>
+
+    <h2>Publication</h2>
+    <p>Merci de nous laisser 90 jours à compter de votre signalement avant d’en publier les détails. Si nous
+      corrigeons le problème plus tôt, nous convenons d’une date avec vous une fois que les applications mises à
+      jour sont arrivées chez les utilisateurs. Si nous avons besoin de plus de temps, nous vous expliquons
+      pourquoi et vous le demandons ; pour une faille qui pourrait mettre des enfants en danger, nous pouvons
+      vous demander une courte prolongation, jusqu’à ce que la plupart des téléphones aient la mise à jour. Si
+      une faille est activement exploitée, nous pouvons publier un avis plus tôt pour protéger les personnes,
+      et nous vous prévenons d’abord. Ne publiez jamais les données d’autres personnes.</p>
+
+    <h2>Remerciements</h2>
+    <p>Avec votre accord, nous vous citons, sous votre nom ou celui que vous choisissez, dans l’avis de
+      sécurité et dans une liste de remerciements sur cette page.</p>
+
+    <p class="muted">La version anglaise de cette politique fait foi ; les versions allemande et française sont
+      des traductions.</p>
+    <p><a href="../privacy/#fr">Politique de confidentialité</a> · <a href="../support/#fr">Assistance</a></p>
+  </section>
+
+  <footer><a href="../">TakeChat</a></footer>
+</main>
+<script src="../lang.js"></script>
+</body>
+</html>

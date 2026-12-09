@@ -1,0 +1,8 @@
+# TakeChat security contact (RFC 9116). Policy source: TakeChat-Contracts
+# docs/security/DISCLOSURE_POLICY.md. Renew Expires before it is 30 days away
+# (scripts/check fails otherwise; README.md, "Security contact").
+Contact: mailto:security@taketalker.com
+Expires: 2027-12-08T23:00:00.000Z
+Preferred-Languages: en, de, fr
+Policy: https://legal.takechat.app/security/
+Canonical: https://legal.takechat.app/.well-known/security.txt

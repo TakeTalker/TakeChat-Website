@@ -3,13 +3,20 @@
 # an English, a German and a French section, German has no sharp s (owner rule, 2026-11-20), and
 # every relative link points at a file that exists. With --publish it also refuses any TO-FILL
 # marker, so a page with a missing fact (such as the controller's address) is never put online.
+# It also checks site/.well-known/security.txt (README.md, "Security contact"): the RFC 9116 fields
+# are there and Expires is neither past nor less than 30 days away.
 #
 # Usage: scripts/check [--publish]     Exit 0 when the pages pass, 1 otherwise.
+import datetime
 import pathlib
 import re
 import sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
+SECURITY_TXT = SITE / ".well-known" / "security.txt"
+# Why 30 days: the failing check forces the renewal pull request before researchers see an
+# expired file (TakeChat-Contracts docs/security/DISCLOSURE_POLICY.md §6).
+RENEW_DAYS = 30
 
 
 def check_page(page, publish):
@@ -35,12 +42,47 @@ def check_page(page, publish):
     return problems
 
 
+def check_security_txt(now):
+    """Returns the problems of site/.well-known/security.txt as lines of text."""
+    name = SECURITY_TXT.relative_to(SITE)
+    if not SECURITY_TXT.exists():
+        return [f"{name}: missing"]
+    fields = {}
+    for line in SECURITY_TXT.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#") and ":" in line:
+            key, value = line.split(":", 1)
+            fields.setdefault(key.strip().lower(), []).append(value.strip())
+    problems = []
+    for key in ("contact", "expires", "preferred-languages", "policy", "canonical"):
+        if key not in fields:
+            problems.append(f"{name}: no {key} field")
+    if len(fields.get("expires", [])) > 1:
+        problems.append(f"{name}: more than one expires field")
+    if "expires" in fields:
+        try:
+            expires = datetime.datetime.fromisoformat(fields["expires"][0].replace("Z", "+00:00"))
+        except ValueError:
+            return problems + [f"{name}: expires is not an RFC 3339 date"]
+        if expires.tzinfo is None:
+            problems.append(f"{name}: expires has no time zone")
+        elif expires - now < datetime.timedelta(days=RENEW_DAYS):
+            problems.append(f"{name}: expires {fields['expires'][0]}, less than {RENEW_DAYS} days away; renew it")
+        elif expires - now > datetime.timedelta(days=366):
+            problems.append(f"{name}: expires more than a year ahead (RFC 9116 section 2.5.5)")
+    for key in ("policy", "canonical"):
+        for value in fields.get(key, []):
+            if not value.startswith("https://"):
+                problems.append(f"{name}: {key} is not an https address")
+    return problems
+
+
 def main():
     publish = "--publish" in sys.argv[1:]
     problems = []
     pages = sorted(SITE.rglob("*.html"))
     for page in pages:
         problems += check_page(page, publish)
+    problems += check_security_txt(datetime.datetime.now(datetime.timezone.utc))
     for line in problems:
         print(line)
     print(f"check: {len(pages)} pages, {len(problems)} problems")
