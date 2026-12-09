@@ -19,4 +19,7 @@ decisions live in TakeChat-Contracts (`docs/handover/v1.5/`, `docs/adr/`).
 - User manual (owner, 2026-12-07): the help pages are written in TakeChat-Contracts
   `docs/help/` and published here in one step (T299); a help page is changed there first, as the
   privacy text is.
+- Rules catalogue (owner, 2026-12-09; TakeChat-Contracts `docs/rules/README.md`, GOV.6): these pages
+  hold no coded rules today. A script or page that starts applying one (a limit, redirect rule or
+  check) registers it in TakeChat-Contracts `contracts/rules/` and marks it with a `Rule: <id>` comment.
 - One topic per commit, Conventional Commit subject, body says why and how it was verified.
